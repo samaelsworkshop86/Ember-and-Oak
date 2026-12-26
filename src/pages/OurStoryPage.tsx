@@ -32,11 +32,11 @@ export function OurStoryPage() {
             loading="eager"
             decoding="sync"
             referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-center scale-[1.02]"
+            className="w-full h-full object-cover object-[70%_center] scale-[1.02]"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#10100F]/95 via-[#10100F]/76 to-[#10100F]/38"
+            className="absolute inset-0 bg-gradient-to-r from-[#10100F]/97 via-[#10100F]/86 to-[#10100F]/32"
           />
           <div
             aria-hidden="true"
@@ -69,7 +69,7 @@ export function OurStoryPage() {
 
         {/* Hero Copy */}
         <div className="relative z-10 max-w-[1280px] w-full mx-auto px-5 sm:px-6 lg:px-10 -mt-5 md:mt-0 pt-2 pb-12 md:py-20 lg:py-24 my-auto">
-          <div className="max-w-[680px]">
+          <div className="max-w-[680px] md:bg-gradient-to-r md:from-[#10100F]/72 md:via-[#10100F]/48 md:to-transparent md:rounded-2xl md:p-8 md:-ml-8 [text-shadow:0_2px_18px_rgba(0,0,0,0.55)]">
             <div className="flex items-center gap-4 mb-4 sm:mb-5">
               <span className="h-px w-10 sm:w-12 bg-[#C6A46B]/85 shrink-0" aria-hidden="true" />
               <span className="font-sans text-[13.5px] sm:text-[14px] font-medium uppercase tracking-[0.22em] text-[#D4B47B]">

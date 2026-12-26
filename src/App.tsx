@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import {
   BrowserRouter,
   Route,
@@ -20,10 +20,34 @@ import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsOfUsePage } from './pages/TermsOfUsePage';
 import { ROUTES } from './data/restaurant';
 
+let scrollResetTimer: number | undefined;
+function scrollToPageTop() {
+  const root = document.documentElement;
+  // Hold smooth-scroll off through the route transition: restoring it
+  // immediately lets CSS scroll-behavior animate (and strand) the reset.
+  root.style.scrollBehavior = 'auto';
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  window.clearTimeout(scrollResetTimer);
+  scrollResetTimer = window.setTimeout(() => {
+    root.style.scrollBehavior = '';
+  }, 450);
+}
+
 function RouteScrollReset() {
   const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  useLayoutEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    // The clicked footer/header link stays mounted and focused across the
+    // route change; blur it so focus/scroll-anchoring cannot pull the new
+    // page back down to the footer.
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+    scrollToPageTop();
+    const raf = window.requestAnimationFrame(scrollToPageTop);
+    return () => window.cancelAnimationFrame(raf);
   }, [pathname]);
   return null;
 }
@@ -33,7 +57,7 @@ function AnimatedRoutes() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="wait" onExitComplete={scrollToPageTop}>
       <motion.div
         key={location.pathname}
         initial={prefersReduced ? false : { opacity: 0 }}

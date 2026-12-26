@@ -16,7 +16,7 @@ export function PrivacyPolicyPage() {
     <div className="bg-[#10100F] text-[#F1EBDD] pt-[84px] sm:pt-[92px]">
       {/* Hero Header */}
       <section className="bg-[#10100F] border-b border-[#F1EBDD]/10 pt-10 pb-12 sm:pt-16 sm:pb-16">
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-6 lg:px-10">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-6 lg:px-10">
           <div className="max-w-3xl">
             <div className="flex items-center gap-4 mb-4">
               <span className="h-px w-10 bg-[#C6A46B]/85 shrink-0" aria-hidden="true" />
@@ -40,16 +40,16 @@ export function PrivacyPolicyPage() {
 
       {/* Editorial Legal Reading Surface */}
       <section className="bg-[#F1EBDD] text-[#171716] py-16 sm:py-22">
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Contents Anchor List */}
           <nav
             aria-label="Privacy policy sections"
-            className="lg:col-span-4 lg:sticky lg:top-[116px] bg-[#E8E0CE]/75 border border-[#171716]/12 rounded-xl p-6"
+            className="lg:col-span-3 lg:sticky lg:top-[116px] bg-[#E8E0CE]/75 border border-[#171716]/12 rounded-xl p-6"
           >
             <h2 className="font-sans text-[13.5px] font-semibold uppercase tracking-[0.18em] text-[#8C522B] mb-4">
               On This Page
             </h2>
-            <ul className="space-y-2.5 text-[15px]">
+            <ul className="space-y-2.5 text-[15.5px]">
               {PRIVACY_SECTIONS.map((sec) => (
                 <li key={sec.id}>
                   <a
@@ -64,19 +64,19 @@ export function PrivacyPolicyPage() {
           </nav>
 
           {/* Prose Content */}
-          <article className="lg:col-span-8 max-w-[72ch] space-y-10">
+          <article className="lg:col-span-9 max-w-[84ch] space-y-10">
             {PRIVACY_SECTIONS.map((section) => (
               <section key={section.id} id={section.id} className="scroll-mt-[112px] space-y-4">
                 <h2 className="font-serif text-[26px] sm:text-[29px] font-medium text-[#171716] leading-snug">
                   {section.title}
                 </h2>
                 {section.paragraphs.map((p, idx) => (
-                  <p key={idx} className="font-sans text-[16.5px] sm:text-[17px] leading-[1.76] text-[#322E28]">
+                  <p key={idx} className="font-sans text-[17px] sm:text-[18px] leading-[1.78] text-[#26221D]">
                     {p}
                   </p>
                 ))}
                 {section.bullets && (
-                  <ul className="space-y-2.5 pt-1 text-[16px] leading-[1.7] text-[#322E28]">
+                  <ul className="space-y-2.5 pt-1 text-[17px] leading-[1.72] text-[#26221D]">
                     {section.bullets.map((bullet) => (
                       <li key={bullet} className="flex items-start gap-3">
                         <span

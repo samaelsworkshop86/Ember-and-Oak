@@ -132,7 +132,7 @@ export function HomePage() {
       <section
         ref={heroRef}
         aria-label="EMBER & OAK Hero"
-        className="relative md:min-h-[90vh] lg:min-h-[94vh] flex flex-col justify-between overflow-hidden bg-[#10100F]"
+        className="relative md:min-h-[76vh] lg:min-h-[80vh] flex flex-col justify-between overflow-hidden bg-[#10100F]"
       >
         {/* Desktop & Tablet Full-Bleed Background Photo (approved mockup) */}
         <motion.div
@@ -147,7 +147,7 @@ export function HomePage() {
             loading="eager"
             decoding="sync"
             referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-[58%_48%] lg:object-[60%_48%] scale-[1.02]"
+            className="w-full h-full object-cover object-[68%_42%] lg:object-[60%_42%] scale-[1.02]"
           />
           {/* Left-heavy warm charcoal scrim matching approved mockup readability */}
           <div
@@ -186,7 +186,7 @@ export function HomePage() {
         {/* Hero Copy Block */}
         <motion.div
           style={{ opacity: heroContentOpacity }}
-          className="relative z-10 max-w-[1380px] w-full mx-auto px-5 sm:px-6 lg:px-10 -mt-5 md:mt-auto pt-2 pb-8 md:py-16 lg:py-20 md:my-auto"
+          className="relative z-10 max-w-[1380px] w-full mx-auto px-5 sm:px-6 lg:px-10 -mt-5 md:mt-auto pt-2 pb-8 md:py-10 lg:py-12 md:my-auto"
         >
           <div className="max-w-[650px]">
             <motion.div
@@ -255,7 +255,7 @@ export function HomePage() {
         </motion.div>
 
         {/* Bottom-Center Scroll Indicator */}
-        <div className="relative z-10 flex justify-center pb-7 sm:pb-9">
+        <div className="relative z-10 flex justify-center pb-5 sm:pb-6">
           <button
             type="button"
             onClick={scrollToSignature}

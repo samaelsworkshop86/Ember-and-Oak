@@ -146,14 +146,14 @@ export function MenuPage() {
         aria-label="Menu category navigation"
         className="lg:sticky lg:top-[86px] z-30 bg-[#171716]/96 backdrop-blur-md border-b border-[#F1EBDD]/12 shadow-[0_6px_24px_rgba(0,0,0,0.3)] scroll-mt-[88px]"
       >
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 py-4 lg:py-3">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-6 py-4 lg:py-2">
           <p className="lg:hidden font-sans text-[13.5px] uppercase tracking-[0.18em] text-[#D4B47B] mb-3 font-medium">
             Browse All 10 Categories
           </p>
           <div
             role="tablist"
             aria-label="Menu categories"
-            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:flex lg:flex-wrap lg:justify-center gap-2"
+            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 xl:grid-cols-10 gap-2 lg:gap-1.5"
           >
             {MENU_CATEGORIES.map((category, index) => {
               const isSelected = viewMode === 'single' && category.id === activeCategory.id;
@@ -171,7 +171,7 @@ export function MenuPage() {
                   tabIndex={isSelected || (viewMode === 'all' && index === 0) ? 0 : -1}
                   onClick={() => selectCategory(category.id)}
                   onKeyDown={(e) => handleTabKeyDown(e, index)}
-                  className={`relative px-3 sm:px-3.5 py-2.5 min-h-[46px] rounded-lg font-sans text-[14px] font-medium leading-tight text-center transition-colors cursor-pointer flex items-center justify-center border ${
+                  className={`relative px-3 sm:px-3.5 lg:px-2 py-2.5 lg:py-2 min-h-[46px] lg:min-h-[42px] rounded-lg font-sans text-[14px] lg:text-[13.5px] font-medium leading-tight text-center transition-colors cursor-pointer flex items-center justify-center border ${
                     isSelected
                       ? 'text-[#10100F] border-[#C6A46B]'
                       : 'text-[#E3DDD2] border-[#F1EBDD]/12 bg-[#201F1C]/80 lg:border-transparent lg:bg-transparent hover:text-[#F1EBDD] hover:bg-[#292825]'

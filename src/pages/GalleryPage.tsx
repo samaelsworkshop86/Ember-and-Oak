@@ -105,12 +105,15 @@ export function GalleryPage() {
     };
   }, [lightboxIndex, filteredItems.length]);
 
-  // Max width proportional to native image dimensions so lightbox never blurs small images
+  // Desktop lightbox uses the viewport: width capped by both px and vh so
+  // the proportional frame plus caption fit without a mostly-empty overlay.
   const getLightboxMaxWidthClass = (imageKey: string) => {
-    if (imageKey === 'diningRoom' || imageKey === 'exterior') return 'max-w-[780px]';
-    if (imageKey === 'redWine') return 'max-w-[340px]';
-    if (imageKey === 'chef' || imageKey === 'cocktail') return 'max-w-[440px]';
-    return 'max-w-[540px]';
+    if (imageKey === 'diningRoom' || imageKey === 'exterior')
+      return 'max-w-[min(1120px,94vw,145vh)]';
+    if (imageKey === 'redWine') return 'max-w-[min(520px,94vw,58vh)]';
+    if (imageKey === 'chef' || imageKey === 'cocktail')
+      return 'max-w-[min(680px,94vw,72vh)]';
+    return 'max-w-[min(820px,94vw,80vh)]';
   };
 
   return (
@@ -121,8 +124,8 @@ export function GalleryPage() {
           aria-hidden="true"
           className="absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(198,164,107,0.14),transparent_55%)] pointer-events-none"
         />
-        <div className="relative max-w-[1280px] mx-auto px-5 sm:px-6 lg:px-10">
-          <div className="max-w-3xl">
+        <div className="relative max-w-[1280px] mx-auto px-5 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-7 max-w-3xl">
             <div className="flex items-center gap-4 mb-4">
               <span className="h-px w-10 bg-[#C6A46B]/85 shrink-0" aria-hidden="true" />
               <span className="font-sans text-[13.5px] sm:text-[14px] font-medium uppercase tracking-[0.22em] text-[#D4B47B]">
@@ -137,6 +140,30 @@ export function GalleryPage() {
               fireplace dining room, wine-wall booths, open-flame cooking, signature dishes,
               desserts, and bar pours. Tap or click any image to inspect it larger.
             </p>
+          </div>
+          <div className="lg:col-span-5 grid grid-cols-12 gap-3.5 sm:gap-4 items-end" aria-hidden="true">
+            <div className="col-span-7">
+              <RestaurantImage
+                imageKey="diningRoom"
+                eager
+                aspectClassOverride="aspect-[628/430]"
+                containerClassName="rounded-xl border border-[#F1EBDD]/15 shadow-[0_14px_34px_rgba(0,0,0,0.45)]"
+              />
+            </div>
+            <div className="col-span-5 space-y-3.5 sm:space-y-4">
+              <RestaurantImage
+                imageKey="cocktail"
+                eager
+                aspectClassOverride="aspect-[4/3]"
+                containerClassName="rounded-xl border border-[#F1EBDD]/15 shadow-[0_12px_28px_rgba(0,0,0,0.45)]"
+              />
+              <RestaurantImage
+                imageKey="cheesecake"
+                eager
+                aspectClassOverride="aspect-[4/3]"
+                containerClassName="rounded-xl border border-[#F1EBDD]/15 shadow-[0_12px_28px_rgba(0,0,0,0.45)]"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -314,7 +341,7 @@ export function GalleryPage() {
             }}
           >
             {/* Top Bar: Counter + Close */}
-            <div className="max-w-[1160px] w-full mx-auto flex items-center justify-between gap-4 shrink-0">
+            <div className="max-w-[1280px] w-full mx-auto flex items-center justify-between gap-4 shrink-0">
               <p className="font-sans text-[14.5px] text-[#D8D2C6] tabular-nums">
                 <span className="text-[#D4B47B] font-semibold">{activePhoto.categoryLabel}</span>
                 <span className="mx-2 text-[#F1EBDD]/30">·</span>
@@ -333,7 +360,7 @@ export function GalleryPage() {
             </div>
 
             {/* Center Proportional Image Stage */}
-            <div className="my-auto py-4 max-w-[1160px] w-full mx-auto flex flex-col items-center">
+            <div className="my-auto py-4 max-w-[1280px] w-full mx-auto flex flex-col items-center">
               <div className="w-full flex items-center justify-center gap-3 sm:gap-5">
                 <button
                   type="button"
@@ -370,13 +397,13 @@ export function GalleryPage() {
 
               {/* Visible Caption & Native Resolution Note */}
               <div className="mt-5 text-center max-w-2xl px-2">
-                <h2 id="lightbox-title" className="font-serif text-[24px] sm:text-[26px] text-[#F1EBDD]">
+                <h2 id="lightbox-title" className="font-serif text-[26px] sm:text-[30px] text-[#F8F3E8]">
                   {activePhoto.title}
                 </h2>
-                <p className="font-sans text-[15.5px] sm:text-[16px] leading-[1.65] text-[#D8D2C6] mt-2">
+                <p className="font-sans text-[16.5px] sm:text-[17.5px] leading-[1.65] text-[#EDE6D8] mt-2">
                   {activePhoto.caption}
                 </p>
-                <p className="font-sans text-[13.5px] text-[#B8B2A6] mt-2">
+                <p className="font-sans text-[14.5px] text-[#CFC8B8] mt-2">
                   Displayed proportionally to preserve sharpness ({IMAGES[activePhoto.imageKey].width}×
                   {IMAGES[activePhoto.imageKey].height}px source frame)
                 </p>
