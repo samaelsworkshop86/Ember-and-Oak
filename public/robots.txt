@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Demonstration fictional restaurant site
+Sitemap: https://samaelsworkshop86.github.io/Ember-and-Oak/sitemap.xml
