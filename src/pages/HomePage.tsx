@@ -545,8 +545,7 @@ export function HomePage() {
             </ImageReveal>
 
             {/* Stacked Wine-Wall Booth + Wine Glass & Hearth Detail */}
-            <div className="lg:col-span-5 grid grid-cols-1 gap-7">
-              <ImageReveal delay={0.08}>
+              <ImageReveal delay={0.08} className="lg:col-span-5">
                 <figure className="group">
                   <RestaurantImage
                     imageKey="booth"
@@ -564,8 +563,11 @@ export function HomePage() {
                 </figure>
               </ImageReveal>
 
-              <div className="grid grid-cols-12 gap-5 items-start">
-                <ImageReveal delay={0.14} className="col-span-5">
+          </div>
+
+          {/* Balanced Second Row: Wine Glass, Cellar & Hearth, Dining Room */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-7 lg:gap-8 mt-8 lg:mt-10 items-center">
+                <ImageReveal delay={0.14} className="md:col-span-4 lg:col-span-3">
                   <figure className="group">
                     <RestaurantImage
                       imageKey="redWine"
@@ -574,7 +576,7 @@ export function HomePage() {
                     />
                   </figure>
                 </ImageReveal>
-                <Reveal delay={0.18} className="col-span-7 flex flex-col justify-center">
+                <Reveal delay={0.18} className="md:col-span-8 lg:col-span-4 flex flex-col justify-center">
                   <p className="font-sans text-[13.5px] font-medium uppercase tracking-[0.18em] text-[#8C522B]">
                     The Cellar &amp; Hearth
                   </p>
@@ -585,17 +587,17 @@ export function HomePage() {
                     Enjoy structured reds and small-batch cocktails steps from our stone fireplace
                     dining room.
                   </p>
-                  <div className="mt-4 pt-3 border-t border-[#171716]/12">
+                  </Reveal>
+            <ImageReveal delay={0.22} className="md:col-span-12 lg:col-span-5">
+              <figure className="group">
                     <RestaurantImage
                       imageKey="diningRoom"
                       hoverZoom
                       containerClassName="rounded-lg"
                       altOverride="Main dining room stone fireplace seating detail."
                     />
-                  </div>
-                </Reveal>
-              </div>
-            </div>
+              </figure>
+            </ImageReveal>
           </div>
         </div>
       </section>
