@@ -132,7 +132,7 @@ export function HomePage() {
       <section
         ref={heroRef}
         aria-label="EMBER & OAK Hero"
-        className="relative md:min-h-[71vh] lg:min-h-[71vh] flex flex-col justify-between overflow-hidden bg-[#10100F]"
+        className="relative md:min-h-[56vh] lg:min-h-[56vh] flex flex-col justify-between overflow-hidden bg-[#10100F]"
       >
         {/* Desktop & Tablet Full-Bleed Background Photo (approved mockup) */}
         <motion.div
@@ -186,7 +186,7 @@ export function HomePage() {
         {/* Hero Copy Block */}
         <motion.div
           style={{ opacity: heroContentOpacity }}
-          className="relative z-10 max-w-[1380px] w-full mx-auto px-5 sm:px-6 lg:px-10 -mt-4 md:mt-auto pt-3 pb-9 md:pb-10 md:py-10 lg:py-12 md:my-auto"
+          className="relative z-10 max-w-[1380px] w-full mx-auto px-5 sm:px-6 lg:px-10 -mt-4 md:mt-auto pt-3 pb-9 md:pb-10 md:py-6 lg:py-8 md:my-auto"
         >
           <div className="max-w-[650px]">
             <motion.div
@@ -205,7 +205,7 @@ export function HomePage() {
               initial={prefersReduced ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="font-serif font-medium text-[#F1EBDD] leading-[1.04] tracking-[-0.02em] text-[clamp(1.95rem,8.2vw,2.3rem)] sm:text-[clamp(2.55rem,6.4vw,5.4rem)]"
+              className="font-serif font-medium text-[#F1EBDD] leading-[1.04] tracking-[-0.02em] text-[clamp(1.95rem,8.2vw,2.3rem)] sm:text-[clamp(2.55rem,5vw,4.3rem)]"
             >
               Where Fire
               <br />
