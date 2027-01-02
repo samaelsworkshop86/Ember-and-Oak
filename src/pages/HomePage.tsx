@@ -132,7 +132,7 @@ export function HomePage() {
       <section
         ref={heroRef}
         aria-label="EMBER & OAK Hero"
-        className="relative md:min-h-[76vh] lg:min-h-[80vh] flex flex-col justify-between overflow-hidden bg-[#10100F]"
+        className="relative h-[71svh] min-h-[540px] md:h-auto md:min-h-[71vh] lg:min-h-[71vh] flex flex-col justify-between overflow-hidden bg-[#10100F]"
       >
         {/* Desktop & Tablet Full-Bleed Background Photo (approved mockup) */}
         <motion.div
@@ -161,11 +161,11 @@ export function HomePage() {
         </motion.div>
 
         {/* Top Spacer matching fixed header */}
-        <div className="h-[76px] sm:h-[86px] shrink-0" aria-hidden="true" />
+        <div className="h-[64px] sm:h-[86px] shrink-0" aria-hidden="true" />
 
         {/* Phone Hero Image Band — Proportional frame keeping circular chandelier, stone fireplace, oak emblem, and candles clearly visible */}
         <div className="md:hidden relative w-full bg-[#10100F]">
-          <div className="relative w-full aspect-[628/356] overflow-hidden">
+          <div className="relative w-full aspect-[628/300] overflow-hidden">
             <img
               src={IMAGES.diningRoom.src}
               alt={IMAGES.diningRoom.alt}
@@ -186,14 +186,14 @@ export function HomePage() {
         {/* Hero Copy Block */}
         <motion.div
           style={{ opacity: heroContentOpacity }}
-          className="relative z-10 max-w-[1380px] w-full mx-auto px-5 sm:px-6 lg:px-10 -mt-5 md:mt-auto pt-2 pb-8 md:py-10 lg:py-12 md:my-auto"
+          className="relative z-10 max-w-[1380px] w-full mx-auto px-5 sm:px-6 lg:px-10 -mt-5 md:mt-auto pt-2 pb-4 md:py-10 lg:py-12 md:my-auto"
         >
           <div className="max-w-[650px]">
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="flex items-center gap-4 mb-4 sm:mb-6"
+              className="flex items-center gap-4 mb-3 sm:mb-6"
             >
               <span className="h-px w-10 sm:w-12 bg-[#C6A46B]/85 shrink-0" aria-hidden="true" />
               <span className="font-sans text-[13.5px] sm:text-[14px] font-medium uppercase tracking-[0.22em] text-[#D4B47B]">
@@ -205,7 +205,7 @@ export function HomePage() {
               initial={prefersReduced ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="font-serif font-medium text-[#F1EBDD] leading-[1.04] tracking-[-0.02em] text-[clamp(2.55rem,6.4vw,5.4rem)]"
+              className="font-serif font-medium text-[#F1EBDD] leading-[1.04] tracking-[-0.02em] text-[clamp(2.15rem,9vw,2.55rem)] sm:text-[clamp(2.55rem,6.4vw,5.4rem)]"
             >
               Where Fire
               <br />
@@ -216,7 +216,7 @@ export function HomePage() {
               initial={prefersReduced ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="font-sans text-[17px] sm:text-[19px] leading-[1.65] text-[#ECE6DA] mt-5 sm:mt-6 max-w-[520px]"
+              className="font-sans text-[15.5px] sm:text-[19px] leading-[1.55] sm:leading-[1.65] text-[#ECE6DA] mt-3.5 sm:mt-6 max-w-[520px]"
             >
               Contemporary American cooking over open flame, crafted cocktails, and a dining room
               made for lingering.
@@ -226,18 +226,18 @@ export function HomePage() {
               initial={prefersReduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 mt-7 sm:mt-10"
+              className="flex flex-row items-stretch sm:items-center gap-3 sm:gap-4 mt-5 sm:mt-10"
             >
               <Link
                 to={ROUTES.menu}
-                className="btn-copper inline-flex items-center justify-center gap-2 font-sans text-[16px] font-semibold px-7 py-3.5 rounded-[10px] min-h-[50px] whitespace-nowrap"
+                className="btn-copper inline-flex items-center justify-center gap-2 font-sans text-[14px] sm:text-[16px] font-semibold px-4 sm:px-7 py-3 sm:py-3.5 flex-1 sm:flex-none rounded-[10px] min-h-[50px] whitespace-nowrap"
               >
                 Explore Our Menu
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <Link
                 to={ROUTES.reservations}
-                className="inline-flex items-center justify-center font-sans text-[16px] font-medium px-7 py-3.5 rounded-[10px] border border-[#F1EBDD]/65 bg-[#10100F]/60 backdrop-blur-sm text-[#F1EBDD] hover:border-[#C6A46B] hover:bg-[#171716]/85 hover:text-[#F8F3E8] transition-colors min-h-[50px] whitespace-nowrap"
+                className="inline-flex items-center justify-center font-sans text-[14px] sm:text-[16px] font-medium px-4 sm:px-7 py-3 sm:py-3.5 flex-1 sm:flex-none rounded-[10px] border border-[#F1EBDD]/65 bg-[#10100F]/60 backdrop-blur-sm text-[#F1EBDD] hover:border-[#C6A46B] hover:bg-[#171716]/85 hover:text-[#F8F3E8] transition-colors min-h-[50px] whitespace-nowrap"
               >
                 Reserve a Table
               </Link>
@@ -247,7 +247,7 @@ export function HomePage() {
               initial={prefersReduced ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.42 }}
-              className="font-sans text-[14px] text-[#D2CBC0] mt-5 tracking-[0.01em]"
+              className="font-sans text-[13px] sm:text-[14px] text-[#D2CBC0] mt-3.5 sm:mt-5 tracking-[0.01em]"
             >
               Demonstration concept · Fictional restaurant &amp; sample menu
             </motion.p>
@@ -255,7 +255,7 @@ export function HomePage() {
         </motion.div>
 
         {/* Bottom-Center Scroll Indicator */}
-        <div className="relative z-10 flex justify-center pb-5 sm:pb-6">
+        <div className="relative z-10 hidden sm:flex justify-center pb-5 sm:pb-6">
           <button
             type="button"
             onClick={scrollToSignature}
