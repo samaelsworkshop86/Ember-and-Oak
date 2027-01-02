@@ -132,7 +132,7 @@ export function HomePage() {
       <section
         ref={heroRef}
         aria-label="EMBER & OAK Hero"
-        className="relative h-[71svh] min-h-[540px] md:h-auto md:min-h-[71vh] lg:min-h-[71vh] flex flex-col justify-between overflow-hidden bg-[#10100F]"
+        className="relative md:min-h-[71vh] lg:min-h-[71vh] flex flex-col justify-between overflow-hidden bg-[#10100F]"
       >
         {/* Desktop & Tablet Full-Bleed Background Photo (approved mockup) */}
         <motion.div
@@ -165,7 +165,7 @@ export function HomePage() {
 
         {/* Phone Hero Image Band — Proportional frame keeping circular chandelier, stone fireplace, oak emblem, and candles clearly visible */}
         <div className="md:hidden relative w-full bg-[#10100F]">
-          <div className="relative w-full aspect-[628/300] overflow-hidden">
+          <div className="relative w-full aspect-[628/235] overflow-hidden">
             <img
               src={IMAGES.diningRoom.src}
               alt={IMAGES.diningRoom.alt}
@@ -186,7 +186,7 @@ export function HomePage() {
         {/* Hero Copy Block */}
         <motion.div
           style={{ opacity: heroContentOpacity }}
-          className="relative z-10 max-w-[1380px] w-full mx-auto px-5 sm:px-6 lg:px-10 -mt-5 md:mt-auto pt-2 pb-4 md:py-10 lg:py-12 md:my-auto"
+          className="relative z-10 max-w-[1380px] w-full mx-auto px-5 sm:px-6 lg:px-10 -mt-4 md:mt-auto pt-3 pb-9 md:pb-10 md:py-10 lg:py-12 md:my-auto"
         >
           <div className="max-w-[650px]">
             <motion.div
@@ -205,7 +205,7 @@ export function HomePage() {
               initial={prefersReduced ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="font-serif font-medium text-[#F1EBDD] leading-[1.04] tracking-[-0.02em] text-[clamp(2.15rem,9vw,2.55rem)] sm:text-[clamp(2.55rem,6.4vw,5.4rem)]"
+              className="font-serif font-medium text-[#F1EBDD] leading-[1.04] tracking-[-0.02em] text-[clamp(1.95rem,8.2vw,2.3rem)] sm:text-[clamp(2.55rem,6.4vw,5.4rem)]"
             >
               Where Fire
               <br />
@@ -216,7 +216,7 @@ export function HomePage() {
               initial={prefersReduced ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="font-sans text-[15.5px] sm:text-[19px] leading-[1.55] sm:leading-[1.65] text-[#ECE6DA] mt-3.5 sm:mt-6 max-w-[520px]"
+              className="font-sans text-[15px] sm:text-[19px] leading-[1.5] sm:leading-[1.65] text-[#ECE6DA] mt-3.5 sm:mt-6 max-w-[520px]"
             >
               Contemporary American cooking over open flame, crafted cocktails, and a dining room
               made for lingering.
@@ -226,7 +226,7 @@ export function HomePage() {
               initial={prefersReduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-row items-stretch sm:items-center gap-3 sm:gap-4 mt-5 sm:mt-10"
+              className="flex flex-row items-stretch sm:items-center gap-3 sm:gap-4 mt-4.5 sm:mt-10"
             >
               <Link
                 to={ROUTES.menu}
